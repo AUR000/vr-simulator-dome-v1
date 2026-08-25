@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310269a'/%3E%3Crect x='6' y='6' width='12' height='20' fill='%23fff'/%3E%3Crect x='20' y='12' width='8' height='8' fill='%23000'/%3E%3C/svg%3E">
+<title>自動VJ — 本一冊を音で解体する</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#dce8ef;
+    font:12px/1.5 "Yu Gothic UI",Meiryo,system-ui,sans-serif}
+  #stage{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+  #out{display:block;background:#000;image-rendering:auto}
+  #ui{position:fixed;top:0;left:0;z-index:10;width:320px;max-height:100vh;overflow-y:auto;
+    padding:12px 14px 18px;background:rgba(8,12,18,.93);border-right:1px solid #1c2a38;
+    backdrop-filter:blur(6px)}
+  #ui.hidden{display:none}
+  #ui.busy{pointer-events:none;opacity:.6}
+  #ui section{margin-bottom:16px}
+  #ui h2{margin:0 0 7px;font-size:11px;letter-spacing:.12em;color:#7a9bb0;font-weight:600}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  button,.file{background:#2596ad;color:#eaf4f8;border:0;border-radius:6px;padding:6px 12px;
+    cursor:pointer;font:inherit;line-height:1.2}
+  button.sec,.file{background:#33465a}
+  button.on{background:#c8a04a;color:#1a1206}
+  button:hover,.file:hover{filter:brightness(1.15)}
+  .file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+  .file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  select{background:#0d1620;color:#dce8ef;border:1px solid #27394a;border-radius:5px;padding:5px 7px;font:inherit}
+  .slider{display:grid;grid-template-columns:1fr 120px 34px;gap:8px;align-items:center;margin-bottom:5px}
+  .slider input{width:100%}
+  .slider .val{color:#7a9bb0;text-align:right;font-variant-numeric:tabular-nums}
+  .sub,.status{color:#7a9bb0;font-size:11px;margin:4px 0}
+  .status{color:#9fc0d4}
+  .meter{height:5px;background:#0d1620;border-radius:3px;overflow:hidden;margin:6px 0}
+  .meter i{display:block;height:100%;width:0;background:#2596ad;transition:width .05s linear}
+  .help{position:fixed;right:16px;bottom:16px;z-index:11;background:rgba(8,12,18,.94);
+    border:1px solid #1c2a38;border-radius:8px;padding:10px 14px}
+  .help.hidden{display:none}
+  .help pre{margin:0;font:11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#9fc0d4}
+  #hint{position:fixed;right:14px;top:12px;z-index:11;color:#44607a;font-size:11px}
+  #ui.freeze{box-shadow:inset 3px 0 0 #c8a04a}
+</style>
+</head>
+<body>
+  <div id="stage"><canvas id="out"></canvas></div>
+  <div id="ui"></div>
+  <div id="hint">H パネル ・ ? ショートカット</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
